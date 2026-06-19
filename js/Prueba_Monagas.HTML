@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Monagas_State.svg/1280px-Flag_of_Monagas_State.svg.png">
+    <title>Descubre el Estado Monagas</title>
+    <style>
+        /* ==========================================================================
+          CSS - Variables y Reset
+           ========================================================================== */
+        :root {
+            /* Colores inspirados en la bandera de Monagas */
+            --primary-color: #0033A0; /* Azul oscuro */
+            --secondary-color: #009639; /* Verde */
+            --accent-color: #FFCC00; /* Amarillo/Dorado para detalles */
+            --text-color: #333333;
+            --bg-color: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* El padding no aumenta el tamaño de la caja */
+        }
+
+        html {
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* ==========================================================================
+          Navegación y Flexbox (El Menú Hamburguesa)
+           ========================================================================== */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between; /* Separa el logo a la izquierda y el menú a la derecha */
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        /* Enlaces del menú por defecto */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* El botón hamburguesa (Oculto en pantallas grandes) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           Diseño de Secciones
+           ========================================================================== */
+        main {
+            margin-top: 80px; /* Compensa el header fijo */
+        }
+
+        section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Símbolos Patrios Flexbox */
+/* Símbolos Patrios - Ajuste de tamaño uniforme */
+        .simbolos-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            align-items: stretch; /* Esto hace que ambas tarjetas tengan la misma altura */
+        }
+
+        .simbolo {
+            text-align: center;
+            flex: 1 1 350px;
+            max-width: 450px;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            
+            /* Flexbox interno para alinear el contenido */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .simbolo img {
+            width: 100%;
+            height: 180px; /* Altura fija para que el texto empiece en el mismo lugar */
+            object-fit: contain; /* Evita que la bandera o el escudo se deformen */
+            margin-bottom: 1.5rem;
+        }
+
+        .simbolo p {
+            margin-top: auto; /* Empuja el texto hacia abajo si uno es más corto que otro */
+        }
+        
+        /* ==========================================================================
+            CSS Grid 
+           ========================================================================== */
+        .grid-container {
+            display: grid;
+            /* La magia de Grid: Crea columnas responsivas sin Media Queries */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* Evita que las fotos se deformen */
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .galeria-grid img:hover {
+            transform: scale(1.05); /* Efecto hover elegante */
+        }
+
+        /* Contenedor del Mapa */
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* ==========================================================================
+            Media Queries
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block; /* Mostramos la hamburguesa en móviles */
+            }
+
+            .nav-links {
+                /* Transformamos el menú horizontal en un panel vertical */
+                position: absolute;
+                top: 70px; /* Debajo del header */
+                left: -100%; /* Oculto fuera de la pantalla por la izquierda */
+                flex-direction: column;
+                background-color: var(--primary-color);
+                width: 100%;
+                text-align: center;
+                transition: left 0.3s ease-in-out;
+                padding: 2rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                left: 0; /* JS añadirá esta clase para mostrar el menú */
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+        }
+        .lightbox {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 2000;
+            padding-top: 100px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 10px;
+            animation: zoom 0.3s;
+        }
+
+        @keyframes zoom {
+            from {transform: scale(0.1)}
+            to {transform: scale(1)}
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 50px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .galeria-grid img {
+            cursor: pointer; /* Indica que se puede hacer clic */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA Y NAVEGACIÓN -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Edo. Monagas</a>
+            <!-- Botón de hamburguesa usando la entidad HTML &#9776; -->
+            <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+                &#9776;
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#simbolos">Símbolos</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#municipios">Municipios</a></li>
+                <li><a href="#personajes">Personajes</a></li>
+                <li><a href="#turismo">Turismo & Recursos</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="lightbox-modal" class="lightbox">
+            <span class="close-lightbox">&times;</span>
+            <img class="lightbox-content" id="img-modal">
+        </div>
+        <!-- SECCIÓN 1: SÍMBOLOS PATRIOS -->
+        <section id="simbolos">
+            <div style="text-align: center;">
+                <h2>Estado Monagas</h2>
+                <p>Ubicado en la región nororiental de Venezuela, un estado lleno de llano, montaña y desarrollo.</p>
+            </div>
+            <br>
+            <div class="simbolos-container">
+                <div class="simbolo">
+                    <!-- Usamos imágenes de Wikimedia por confiabilidad. Siempre usa el atributo 'alt' para accesibilidad -->
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Monagas_State.svg/1280px-Flag_of_Monagas_State.svg.png" alt="Bandera del Estado Monagas">
+                    <h3>Bandera</h3>
+                    <p>Azul celeste, verde y negro. Con un sol naciente y 13 estrellas que representan sus municipios.</p>
+                </div>
+                <div class="simbolo">
+                    <img src="https://www.venezuelatuya.com/estados/imagenes/monagas_escudo.jpg" alt="Escudo del Estado Monagas">
+                    <h3>Escudo</h3>
+                    <p>Representa la agricultura, la ganadería y la gesta heroica de sus próceres independentistas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: RESEÑA HISTÓRICA -->
+        <section id="historia">
+            <div style="text-align: center;"><h2>Reseña Histórica</h2></div>
+            <p>El estado Monagas, ubicado al oriente de Venezuela. Con capital en Maturín (fundada en 1760), su territorio fue hogar de etnias warao, cariña y chaima antes de consolidarse como una entidad petrolera y agrícola clave en el país.</p>
+            <br>
+            <p>El estado debe su nombre a la ilustre familia Monagas, especialmente al General <strong>José Tadeo Monagas</strong> y al General <strong>José Gregorio Monagas</strong>, ambos presidentes de Venezuela y próceres de la independencia, quienes lucharon valerosamente en el oriente del país.</p>
+        </section>
+
+        <!-- SECCIÓN 3: MUNICIPIOS (Usando Grid) -->
+        <section id="municipios">
+            <div style="text-align: center;"><h2>Municipios</h2></div>
+            <p style="text-align: center; margin-bottom: 2rem;">El estado cuenta con 13 municipios vibrantes:</p>
+            <div class="grid-container">
+                <div class="card"><h3>1. Maturín</h3><p>La capital, ciudad "Distinta", centro económico y político.</p></div>
+                <div class="card"><h3>2. Caripe</h3><p>El jardín del oriente, hogar de la Cueva del Guácharo.</p></div>
+                <div class="card"><h3>3. Acosta</h3><p>Conocido por el pintoresco pueblo de San Antonio de Capayacuar.</p></div>
+                <div class="card"><h3>4. Ezequiel Zamora</h3><p>Punta de Mata, importante centro de producción petrolera.</p></div>
+                <div class="card"><h3>5. Bolívar</h3><p>Caripito, puerto fluvial histórico con gran tradición petrolera.</p></div>
+                <div class="card"><h3>6. Piar</h3><p>Aragua de Maturín, zona de gran potencial agrícola.</p></div>
+                <div class="card"><h3>7. Cedeño</h3><p>Caicara de Maturín, famosa por la ancestral festividad del Baile del Mono.</p></div>
+                <div class="card"><h3>8. Aguasay</h3><p>Conocida como la "Tierra de la Curagua", fibra natural patrimonio de la humanidad.</p></div>
+                <div class="card"><h3>9. Libertador</h3><p>Temblador, un centro neurálgico para la actividad ganadera y petrolera del sur.</p></div>
+                <div class="card"><h3>10. Sotillo</h3><p>Barrancas del Orinoco, el pueblo más antiguo de Venezuela a orillas del gran río.</p></div>
+                <div class="card"><h3>11. Punceres</h3><p>Quiriquire, zona de gran importancia histórica por su riqueza petrolera y agrícola.</p></div>
+                <div class="card"><h3>12. Santa Bárbara</h3><p>Municipio estratégico por su alta producción agropecuaria y agroindustrial.</p></div>
+                <div class="card"><h3>13. Uracoa</h3><p>Tierra de extensas sabanas, cuna de tradiciones llaneras y puerta al Delta.</p></div>
+                
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: PERSONAJES ILUSTRES -->
+        <section id="personajes">
+            <div style="text-align: center;"><h2>Personajes Ilustres</h2></div>
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Juana Ramírez "La Avanzadora"</h3>
+                    <p>Heroína independentista. Defendió Maturín liderando a un grupo de mujeres llamado "Batería de Mujeres" contra el imperio español.</p>
+                </div>
+                <div class="card">
+                    <h3>José Tadeo y José Gregorio Monagas</h3>
+                    <p>Próceres orientales. José Gregorio es especialmente recordado por firmar el decreto que abolió la esclavitud en Venezuela en 1854.</p>
+                </div>
+                <div class="card">
+                    <h3>Carlos Eduardo Reyna</h3>
+                    <p>Músico, escritor y cultor, fundamental en el desarrollo del acervo cultural del estado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: TURISMO Y RECURSOS NATURALES -->
+        <section id="turismo">
+            <div style="text-align: center;"><h2>Turismo y Recursos Naturales</h2></div>
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Parque Nacional El Guácharo</h3>
+                    <p><strong>Turismo:</strong> Monumento Natural Alejandro de Humboldt. Una impresionante cueva hogar de los singulares pájaros guácharos.</p>
+                </div>
+                <div class="card">
+                    <h3>Puertas de Miraflores</h3>
+                    <p><strong>Turismo:</strong> Imponentes paredes de roca caliza, ideales para la escalada y el disfrute del río Guarapiche.</p>
+                </div>
+                <div class="card">
+                    <h3>Petróleo y Gas</h3>
+                    <p><strong>Recurso:</strong> El norte del estado conforma parte de la Faja Petrolífera del Orinoco, siendo pilar de la economía nacional.</p>
+                </div>
+                <div class="card">
+                    <h3>Agricultura</h3>
+                    <p><strong>Recurso:</strong> Producción destacada de café (Caripe), cacao (Caripito), maíz y ganadería bovina en los llanos del sur.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: GALERÍA DE FOTOS -->
+        <section id="galeria">
+            <div style="text-align: center;"><h2>Galería del Estado</h2></div>
+            <div class="galeria-grid">
+                <!-- Usamos picsum photos para simular hermosas fotos turísticas temporalmente -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Paisaje_Caripe.JPG" alt="Paisaje Caripe">
+                <img src="https://elaragueno.com.ve/wp-content/uploads/2023/08/VIIIIIIIIIIIIII.jpg" alt="Catedral de Maturín">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Estadio_Monumental_de_Matur%C3%ADn.2.jpg" alt="Estadio Monumental de Maturín">
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7: UBICACIÓN (GOOGLE MAPS) -->
+        <section id="ubicacion">
+            <div style="text-align: center;"><h2>Ubicación en el Mapa</h2></div>
+            <p style="text-align: center; margin-bottom: 2rem;">Monagas limita al norte con Sucre, al este con Delta Amacuro, al sur con Bolívar y al oeste con Anzoátegui.</p>
+            <div class="map-container">
+                <!-- Iframe oficial de Google Maps apuntando a Monagas, Venezuela -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1003461.3283281177!2d-63.78440534289873!3d9.467431362744888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c32607faeb36db7%3A0x7d0180a52dfdb1f3!2sMonagas%2C%20Venezuela!5e0!3m2!1ses!2s!4v1700000000000!5m2!1ses!2s" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Creado por Alexander Ortiz. IUTV Monagas 2026. Descubre Monagas. Diseñado con HTML, CSS y JS.</p>
+    </footer>
+
+    <!-- ==========================================================================
+         Hito 7: JavaScript
+         ========================================================================== -->
+    <script>
+        // 1. Seleccionamos los elementos del DOM (Document Object Model) que vamos a manipular.
+        // Piensa en el DOM como el "mapa" que JavaScript lee para encontrar las puertas de nuestro museo.
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        const links = document.querySelectorAll('.nav-links a'); // Todos los enlaces dentro del menú
+
+        // 2. Escuchamos el evento 'click' en el botón hamburguesa
+        hamburgerBtn.addEventListener('click', () => {
+            // 'classList.toggle' es mágico: si la clase 'active' existe, la quita. Si no existe, la añade.
+            // Es como un interruptor de luz.
+            navLinks.classList.toggle('active');
+        });
+
+        // 3. Un pequeño toque de calidad de vida (UX): 
+        // Si el usuario está en móvil, cuando haga clic en un enlace del menú, queremos que el menú se cierre automáticamente.
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                // Si el menú está abierto (tiene la clase active), lo cerramos
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        const lightbox = document.getElementById('lightbox-modal');
+        const imgModal = document.getElementById('img-modal');
+        const closeBtn = document.querySelector('.close-lightbox');
+        const galeriaImages = document.querySelectorAll('.galeria-grid img');
+
+        // Al hacer clic en cualquier imagen de la galería
+        galeriaImages.forEach(img => {
+            img.addEventListener('click', () => {
+                lightbox.style.display = 'block';
+                imgModal.src = img.src; // Pone la misma imagen en el modal
+            });
+        });
+
+        // Cerrar al hacer clic en la (X)
+        closeBtn.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+        });
+
+        // Cerrar al hacer clic fuera de la imagen
+        lightbox.addEventListener('click', (e) => {
+            if (e.target !== imgModal) {
+                lightbox.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
